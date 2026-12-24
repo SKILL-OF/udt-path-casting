@@ -24,6 +24,21 @@ workspace. The path is an attribution contract, not decorative naming.
   home: one actor projecting into a shared identity space while retaining a
   private write zone inside the supernal THUNGEON.
 
+## Typed world-model joins
+
+Under a THUNGEON, `AS/<TYPE>/<VALUE>` may cast an observed dimension such as
+`NETWORK`, `MAC`, `HOST` or `IP`, because those belong to a system above this
+one. Repeated `AS` segments record what was observed together:
+
+```text
+___/AS/NETWORK/192.0.2.0_24/AS/MAC/00-00-5E-00-53-01/AS/HOST/EXAMPLE-HOST/AS/IP/192.0.2.10/_
+```
+
+The path records an observation. It doesn't prove a permanent device identity,
+and a newer observation doesn't erase an older one. Before you create or read
+such a path, read
+[references/world-model-joins.md](references/world-model-joins.md).
+
 ## Before a filesystem action
 
 1. Parse every underscore and `AS` segment from left to right.
@@ -37,6 +52,8 @@ workspace. The path is an attribution contract, not decorative naming.
    dungeon is shared.
 6. If the path is ambiguous, stop at read-only inspection and report the
    competing parses.
+7. For a world-model join, record the source, the confidence, when it was first
+   and last observed, and whether it is current in the leaf, not in the path.
 
 ## Boundaries
 
