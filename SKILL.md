@@ -1,6 +1,6 @@
 ---
 name: udt-path-casting
-description: Resolve UPN/UDT-style filesystem casts for shared dungeons, individual ungeons, and personal projections before reading or writing agent-owned files.
+description: Resolve UPN/UDT-style filesystem casts for shared dungeons, individual ungeons, personal projections and THUNGEON contexts, including evidence-backed MAC, hostname, IP and network relationship paths. Use before interpreting, reading or writing agent-owned casting paths; do not use for ordinary filesystem organization.
 ---
 
 # UDT Path Casting
@@ -19,6 +19,9 @@ workspace. The path is an attribution contract, not decorative naming.
 - Do not flatten `___` into another spelling of dungeon. A dungeon is a
   multi-agent work surface; a THUNGEON is the higher-order context that can
   contain many dungeons and ungeons.
+- Because `___` sits above local work, it is also where a local cast meets
+  another authority, machine, network, person or world model. It may carry
+  escalation, but does not imply elevated OS privilege.
 - `AS` introduces an as-cast identity or role.
 - `___/AS/<shared-identity>/AS/<personal-identity>/_` is a valid solo agent
   home: one actor projecting into a shared identity space while retaining a
@@ -27,16 +30,28 @@ workspace. The path is an attribution contract, not decorative naming.
 ## Typed world-model joins
 
 Under a THUNGEON, `AS/<TYPE>/<VALUE>` may cast an observed dimension such as
-`NETWORK`, `MAC`, `HOST` or `IP`, because those belong to a system above this
-one. Repeated `AS` segments record what was observed together:
+`NETWORK`, `MAC`, `HOST` or `IP`. Repeated `AS` segments materialize an
+evidence-backed relationship:
 
 ```text
 ___/AS/NETWORK/192.0.2.0_24/AS/MAC/00-00-5E-00-53-01/AS/HOST/EXAMPLE-HOST/AS/IP/192.0.2.10/_
 ```
 
-The path records an observation. It doesn't prove a permanent device identity,
-and a newer observation doesn't erase an older one. Before you create or read
-such a path, read
+The leaf is a casting of that observed combination, not proof of a permanent
+device identity. MAC addresses, hostnames and IP addresses are mutable,
+reusable and potentially ambiguous. Permit many-to-many relationships and
+preserve conflicting candidates.
+
+Short paths such as `___/AS/HOST/EXAMPLE-HOST/_` and `___/AS/IP/192.0.2.10/_`
+are indexes or pointers to qualified castings, not independent identity
+records. Scope shortened IP forms such as `.10` beneath a network cast.
+Preserve old relationships when an address or hostname changes.
+
+An observed entity is not automatically a recruited device. Recruitment or
+recruitability is a separate relationship supplied by evidence or authority.
+
+For normalization, history, portable pointer strategies and Windows-safe value
+encoding, read
 [references/world-model-joins.md](references/world-model-joins.md).
 
 ## Before a filesystem action

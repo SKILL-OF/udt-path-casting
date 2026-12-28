@@ -55,7 +55,7 @@ sources: [arp, router-dhcp]
 
 Keep observation, inference, recruitment status, and authority separate. A
 MAC/host/IP correlation does not by itself establish a physical device, an
-owner or a role in the swarm.
+owner or a recruited device.
 
 ## Deterministic values
 
@@ -94,4 +94,4 @@ different host reusing `.10`, a correct casting:
 - points current MAC/HOST indexes toward `.20` when evidence supports it;
 - does not merge the later `.10` host into the earlier one;
 - works without symlink support;
-- does not give either entity a role in the swarm without separate evidence.
+- does not label either entity a recruited device without separate evidence.
