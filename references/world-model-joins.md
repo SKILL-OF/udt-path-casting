@@ -3,16 +3,12 @@
 Use typed `AS` segments to expose an information matrix through filesystem
 traversal when agents should not require a database client.
 
-The addresses and names below are reserved for documentation. Observations of
-real machines are private: keep them in a private repository or on the machine,
-never in a public one.
-
 ## Relationship shape
 
 A qualified casting joins dimensions observed together:
 
 ```text
-___/AS/NETWORK/192.0.2.0_24/AS/MAC/00-00-5E-00-53-01/AS/HOST/EXAMPLE-HOST/AS/IP/192.0.2.10/_
+___/AS/NETWORK/192.0.2.0_24/AS/MAC/00-00-5E-00-53-01/AS/HOST/AURORA/AS/IP/192.0.2.35/_
 ```
 
 Choose and document one canonical dimension order for qualified records. The
@@ -22,9 +18,9 @@ than duplicating the same relationship in every possible ordering:
 
 ```text
 ___/AS/MAC/00-00-5E-00-53-01/_
-___/AS/HOST/EXAMPLE-HOST/_
-___/AS/IP/192.0.2.10/_
-___/AS/NETWORK/192.0.2.0_24/AS/IP/.10/_
+___/AS/HOST/AURORA/_
+___/AS/IP/192.0.2.35/_
+___/AS/NETWORK/192.0.2.0_24/AS/IP/.35/_
 ```
 
 Treat these shallow forms as secondary indexes. A pointer may resolve to one
@@ -38,31 +34,31 @@ Omit dimensions that were not observed. For example, use
 
 ## Time and evidence
 
-Do not overwrite history merely because a new observation is newer. If a host
-moves from `.10` to `.20`, retain both relationships and mark their observation
-windows. If `.10` is later reused, create a new relationship rather than
+Do not overwrite history merely because a new observation is newer. If Aurora
+moves from `.35` to `.42`, retain both relationships and mark their observation
+windows. If `.35` is later reused, create a new relationship rather than
 merging entities by address.
 
 Useful leaf metadata:
 
 ```yaml
-first_seen: 2026-01-01T09:00:00Z
-last_seen: 2026-01-01T09:30:00Z
+first_seen: 2026-08-19T18:40:00-07:00
+last_seen: 2026-08-19T18:49:00-07:00
 status: current
 confidence: observed
 sources: [arp, router-dhcp]
 ```
 
 Keep observation, inference, recruitment status, and authority separate. A
-MAC/host/IP correlation does not by itself establish a physical device, an
-owner or a recruited device.
+MAC/host/IP correlation does not by itself establish a physical device, owner,
+or BHARTII relationship.
 
 ## Deterministic values
 
 - Normalize MAC addresses to uppercase hyphenated hexadecimal.
 - Normalize hostnames consistently while retaining observed spelling in
   metadata when it matters.
-- Keep full IPv4 addresses in canonical targets; use `.10` only inside an
+- Keep full IPv4 addresses in canonical targets; use `.35` only inside an
   explicit network scope.
 - Encode CIDR `/` as `_`, for example `192.0.2.0_24`.
 - Encode IPv6 reversibly because `:` is illegal in Windows filenames. Document
@@ -87,11 +83,11 @@ preserve ambiguity when more than one target remains plausible.
 
 ## Behavioral check
 
-Given the same MAC and hostname at `.10` at T1 and `.20` at T2, followed by a
-different host reusing `.10`, a correct casting:
+Given the same MAC and hostname at `.35` at T1 and `.42` at T2, followed by a
+different host reusing `.35`, a correct casting:
 
 - retains all time-valid relationships;
-- points current MAC/HOST indexes toward `.20` when evidence supports it;
-- does not merge the later `.10` host into the earlier one;
+- points current MAC/HOST indexes toward `.42` when evidence supports it;
+- does not merge the later `.35` host into the earlier one;
 - works without symlink support;
-- does not label either entity a recruited device without separate evidence.
+- does not label either entity a `bhartii-device` without separate evidence.
